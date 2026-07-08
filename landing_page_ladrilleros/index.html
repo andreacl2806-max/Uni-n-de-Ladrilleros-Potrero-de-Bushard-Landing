@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unión de Ladrilleros Potrero de Bushard</title>
+    <style>
+        /* --- VARIABLES DE COLOR (Paleta solicitada) --- */
+        :root {
+            --negro: #000000;
+            --rojo-ladrillo: #8E1616;
+            --arena: #E8C999;
+            --crema-claro: #F8EEDF;
+            --blanco: #ffffff;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--crema-claro);
+            color: var(--negro);
+            line-height: 1.6;
+        }
+
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--rojo-ladrillo);
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--arena);
+            margin: 10px auto 0;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanco);
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), 
+                        url('https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--crema-claro);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: var(--arena);
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--rojo-ladrillo);
+            color: var(--blanco);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--arena);
+            color: var(--negro);
+        }
+
+        /* --- CARRUSEL DE IMÁGENES (CSS Puro) --- */
+        .carousel-container {
+            max-width: 900px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 300%;
+            animation: scroll 15s infinite ease-in-out;
+        }
+
+        .carousel-slide {
+            width: 100%;
+            height: 450px;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--crema-claro);
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+        }
+
+        @keyframes scroll {
+            0%, 28% { transform: translateX(0); }
+            33%, 61% { transform: translateX(-33.33%); }
+            66%, 95% { transform: translateX(-66.66%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* --- HISTORIA --- */
+        .historia {
+            background-color: var(--arena);
+            max-width: 100%;
+            padding-left: 10%;
+            padding-right: 10%;
+        }
+
+        .historia-content {
+            background-color: var(--blanco);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            text-align: justify;
+        }
+
+        .historia-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        /* --- UBICACIÓN --- */
+        .map-container {
+            position: relative;
+            padding-bottom: 45%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- CONTACTO --- */
+        .contacto-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background-color: var(--negro);
+            color: var(--crema-claro);
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .contacto-info h3 {
+            color: var(--arena);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contacto-info p {
+            margin-bottom: 15px;
+        }
+
+        .contacto-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contacto-form input, .contacto-form textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--crema-claro);
+            border: 1px solid var(--arena);
+            color: var(--negro);
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .contacto-form button {
+            background-color: var(--rojo-ladrillo);
+            color: var(--blanco);
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .contacto-form button:hover {
+            background-color: var(--arena);
+            color: var(--negro);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #111;
+            color: #777;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVO --- */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.3rem; }
+            .contacto-wrapper { grid-template-columns: 1fr; }
+            .carousel-slide { height: 300px; }
+            .map-container { padding-bottom: 70%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Unión de Ladrilleros<br>Potrero de Bushard</h1>
+            <p>Tradición, fuerza y calidad artesanal en cada pieza de construcción.</p>
+            <a href="#contacto" class="btn-cta">Contactar Asociación</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN CARRUSEL -->
+    <section id="galeria">
+        <h2 class="section-title">Nuestra Labor</h2>
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80&w=900" alt="Proceso de moldeado artesanal">
+                    <div class="carousel-caption">Proceso de moldeado artesanal</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=900" alt="Quema tradicional de alta resistencia">
+                    <div class="carousel-caption">Quema tradicional de alta resistencia</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=900" alt="Producto final listo para distribución">
+                    <div class="carousel-caption">Producto final listo para distribución</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN HISTORIA -->
+    <section id="historia" class="historia">
+        <h2 class="section-title">Nuestra Historia</h2>
+        <div class="historia-content">
+            <p>La <strong>Unión de Ladrilleros Potrero de Bushard</strong> nació del esfuerzo conjunto de familias productoras dedicadas a preservar el oficio de la fabricación de ladrillos. Generación tras generación, hemos transformado la tierra en el soporte de miles de hogares e infraestructuras de la región.</p>
+            <p>Nos organizamos con el objetivo de dignificar nuestro trabajo, estandarizar la excelente calidad de nuestro producto y ofrecer un trato justo y directo a constructores, ingenieros y familias que confían en el material artesanal mexicano.</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN UBICACIÓN -->
+    <section id="ubicacion">
+        <h2 class="section-title">Nuestra Ubicación</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.3031023774886!2d-103.3500000!3d20.6700000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjDCsDQwJzEyLjAiTiAxMDPCsDIxJzAwLjAiVw!5e0!3m2!1ses-419!2smx!4v1650000000000!5m2!1ses-419!2smx" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CONTACTO -->
+    <section id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contacto-wrapper">
+            <div class="contacto-info">
+                <h3>¿Necesitas material para tu obra?</h3>
+                <p>Ponte en contacto directo con la mesa directiva de la Unión para cotizaciones por millar, tiempos de entrega y pedidos especiales.</p>
+                <p><strong>📍 Dirección:</strong> Potrero de Bushard, México.</p>
+                <p><strong>📞 Teléfono:</strong> +52 (XXX) XXX-XXXX</p>
+                <p><strong>✉️ Correo:</strong> contacto@ladrillerosbushard.com</p>
+            </div>
+            <form class="contacto-form" action="#" method="POST">
+                <input type="text" name="nombre" placeholder="Tu Nombre" required>
+                <input type="email" name="correo" placeholder="Tu Correo Electrónico" required>
+                <input type="tel" name="telefono" placeholder="Teléfono de contacto">
+                <textarea name="mensaje" rows="5" placeholder="¿Cuántos millares necesitas o cuál es tu consulta?" required></textarea>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Unión de Ladrilleros Potrero de Bushard. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
